@@ -1,5 +1,7 @@
 /* خدمة العمل دون إنترنت لتطبيق موضوعات روحية */
-const CACHE = 'siraj-v1';
+/* مخزن هذا التطبيق وحده: البادئة siraj- تمنع مسح مخازن التطبيقات الأخرى على نفس النطاق */
+const CACHE_PREFIX = 'siraj-';
+const CACHE = CACHE_PREFIX + 'v1';
 const ASSETS = ['./', './index.html'];
 
 self.addEventListener('install', (e) => {
@@ -13,7 +15,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
